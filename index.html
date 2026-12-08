@@ -2,12 +2,14 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EECS 442 · 演讲节拍图</title>
 <style>
 :root{color-scheme:dark;--bg:#151210;--panel:#211d19;--ink:#fff8f1;--muted:#ccbaac;--line:#4e4138;--orange:#ff9870;--blue:#a6c9ff;--green:#abdaa8;--active:var(--orange);font-family:system-ui,"Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1000px;margin:auto;padding:clamp(20px,5vw,56px) clamp(16px,4vw,36px)}h1,h2,p{margin:0}h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.045em;line-height:1.12}.eyebrow{font-size:.73rem;letter-spacing:.15em;color:var(--orange);font-weight:800;margin-bottom:8px}.intro{color:var(--muted);margin-top:10px;line-height:1.55}.panel{margin-top:24px;padding:clamp(15px,3vw,26px);border:1px solid var(--line);background:var(--panel);border-radius:18px}.tools,.controls,.clock,.stamps,.section-head,.cue-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tools,.clock,.stamps,.section-head,.cue-head{justify-content:space-between}.tools label{cursor:pointer;display:inline-flex;align-items:center;gap:8px}input{width:17px;height:17px;accent-color:var(--orange);margin:0}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--ink);background:#302821;font-weight:700}button:hover{background:#3b3028}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}#play{background:var(--orange);color:#28130a;border-color:transparent;min-width:80px}#play:hover{background:#ffb190}.clock{align-items:end;margin:20px 0 12px}.clock .status{font-size:.87rem;color:var(--muted)}#elapsed{font-size:clamp(42px,8vw,67px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1}.remaining{text-align:right;color:var(--muted);font-size:.83rem}.remaining strong{display:block;margin-top:3px;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.42rem}.ruler{position:relative}.track{display:flex;gap:3px;min-height:14px;border-radius:6px;overflow:hidden}.track span{min-width:0;opacity:.74}.track span.current{opacity:1}.marker{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff;transform:translateX(-50%);box-shadow:0 0 0 2px #151210;pointer-events:none}.stamps{gap:4px;margin-top:9px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}.cue{margin-top:17px;border-left:4px solid var(--active);padding:15px 17px;background:#2b231e;border-radius:0 10px 10px 0}.cue h2{font-size:clamp(1.23rem,3vw,1.62rem)}.cue-head{gap:5px 12px}.subtle{font-size:.82rem;color:var(--muted)}.english{font-size:clamp(1rem,2.3vw,1.18rem);line-height:1.55;margin-top:7px}.cue .speak-note{color:var(--muted);margin-top:6px;line-height:1.45;font-size:.87rem}.section-head{margin:22px 0 9px}.section-head h2{font-size:1.04rem}.beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.beat{min-width:0;text-align:left;background:#221d19;border:1px solid var(--line);border-top:3px solid var(--accent);padding:9px 11px;font-weight:500}.beat strong,.beat span{display:block}.beat span{font-size:.76rem;color:var(--muted);margin-bottom:4px;font-variant-numeric:tabular-nums}.beat.active{background:#372921;border-color:var(--accent)}footer{margin-top:18px;color:var(--muted);font-size:.79rem;line-height:1.5}kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px}@media(max-width:610px){.beats{grid-template-columns:repeat(2,minmax(0,1fr))}.stamps{font-size:.71rem}}@media print{body,main,.panel,.cue,.beat{background:#fff;color:#111}.tools,footer{display:none}.subtle,.intro,.remaining,.remaining strong,.cue .speak-note,.beat span,.stamps,.clock .status{color:#333}.panel,.beat{break-inside:avoid}.track span,.beat{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .slide-preview{margin-top:15px}.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:37px;margin-bottom:5px;font-size:.83rem;font-weight:700}.preview-toolbar button{padding:5px 9px;font-size:.81rem;white-space:nowrap}.preview-toolbar button:disabled{opacity:.45;cursor:default}.slide-canvas{position:relative;aspect-ratio:1440/811;background:#14100e;border:1px solid var(--line);border-radius:10px;overflow:hidden}.slide-canvas svg{display:block;width:100%;height:100%}.title-preview{position:absolute;inset:0;display:grid;place-content:center;gap:7px;text-align:center;padding:20px}.title-preview strong{font-size:clamp(16px,4vw,36px);line-height:1.13}.title-preview small{color:var(--orange)}[hidden]{display:none!important}.point-caption{display:flex;gap:7px;align-items:baseline;margin-top:7px;font-size:.88rem;line-height:1.4}.point-caption strong{flex-shrink:0;color:#e9fb9d}.point-caption span{color:var(--ink)}.preview-toolbar button[aria-pressed=true]{color:#e9fb9d;border-color:#a8b861}.cue{margin-top:12px}@media(max-width:610px){main{padding:16px 10px 26px}.panel{margin-top:11px;padding:10px}.intro{font-size:.82rem;margin-top:5px}h1{font-size:30px}.clock{margin:12px 0 8px}#elapsed{font-size:41px}.slide-preview{margin-top:9px}.preview-toolbar{min-height:32px}.cue{padding:10px 12px}.cue h2{font-size:1.08rem}.cue .english{font-size:.96rem;line-height:1.41}.cue-head>.subtle{display:none}}
+.page-dock{position:fixed;z-index:10;inset:auto 0 0;margin-inline:auto;width:100%;max-width:460px;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));background:#151210f5;border:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -5px 24px #0006;display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:7px}.page-dock button{min-height:44px;padding:7px 5px;white-space:nowrap;touch-action:manipulation}.page-dock button:disabled{opacity:.42;cursor:default}.page-dock #next-page:not(:disabled){background:var(--orange);border-color:transparent;color:#28130a}.page-dock #next-page:not(:disabled):hover{background:#ffb190}.slide-preview{scroll-margin-top:8px}main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}@media print{.page-dock{display:none}main{padding-bottom:0}}
+@media(max-width:610px) and (max-height:800px){header>.eyebrow{margin-bottom:3px}header>.intro{display:none}.clock{margin:7px 0 6px}.track{min-height:10px}.stamps{margin-top:6px}.preview-toolbar{margin-bottom:3px}.cue{margin-top:8px}}
 </style>
 </head>
 <body>
@@ -18,7 +20,7 @@
   <div class="clock"><div><div class="status" id="status">准备排练</div><div id="elapsed">0:00</div></div><div class="remaining"><span id="remaining-label">当前节拍剩余</span><strong id="remaining">0:07</strong></div></div>
   <div class="ruler" aria-hidden="true"><div class="track" id="track"></div><div class="marker" id="marker"></div></div>
   <div class="stamps" id="stamps"></div>
-  <div class="slide-preview">
+  <div class="slide-preview" id="slide-preview">
     <div class="preview-toolbar"><span id="preview-label">PPT 第 1 页 · 标题</span><button id="zoom" type="button" aria-controls="slide-canvas" aria-pressed="false">放大高亮区</button></div>
     <div class="slide-canvas" id="slide-canvas">
       <svg id="slide-svg" viewBox="0 0 1440 811" role="img" aria-labelledby="preview-label">
@@ -39,6 +41,11 @@
 <section aria-label="节拍提示"><div class="section-head"><h2>全部节拍</h2><span class="subtle">点任意一格，可跳到该节拍</span></div><div class="beats" id="beats"></div></section>
 <footer><kbd>空格</kbd> 开始 / 暂停 · <kbd>R</kbd> 重来。15 Hz 是目标，不是已达速度；+2.7–2.9 mm 是相对离线的误差增量。</footer>
 </main>
+<nav class="page-dock" id="page-dock" aria-label="讲稿与幻灯片导航">
+  <button id="prev-page" type="button" disabled>← 上一页</button>
+  <button id="next-cue" type="button">下一句</button>
+  <button id="next-page" type="button">下一页 →</button>
+</nav>
 <script>
 'use strict';
 const openingBeats = [
@@ -75,7 +82,7 @@ const palette={title:'var(--green)',mot:'var(--orange)',stream:'var(--blue)'};
 const labels={mot:'第 2 页 · Motivation',stream:'第 3 页 · Streaming Pipeline'};
 const $ = id => document.getElementById(id);
 const fmt = seconds => `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
-let plan=[], duration=65, stored=0, started=null, tick=null, active=null, previousStatus='', focusZoom=false;
+let plan=[], pageStarts=[], duration=65, stored=0, started=null, tick=null, active=null, previousStatus='', focusZoom=false;
 function preview(b,done){
  const group=done?'stream':b.group, focus=done?null:b.focus;
  $('preview-label').textContent={title:'PPT 第 1 页 · 标题',mot:'PPT 第 2 页 · Motivation',stream:'PPT 第 3 页 · Streaming Pipeline'}[group];
@@ -110,6 +117,7 @@ function stamp(t,label){const span=document.createElement('span');span.textConte
 function build(){
  const offset=$('opening').checked?15:0;
  plan=[...(offset?openingBeats:[]),...beats.map(b=>({...b,s:b.s+offset,e:b.e+offset,focus:places[b.s]}))]; duration=65+offset;
+ pageStarts=plan.filter((b,i)=>i===0||b.group!==plan[i-1].group);
  $('stamps').replaceChildren(...(offset?[stamp(0,'标题'),stamp(15,'Motivation')]:[stamp(0,'Motivation')]),stamp(25+offset,'Streaming'),stamp(duration,'交棒'));
  $('track').replaceChildren();$('beats').replaceChildren();
  for(const [i,b] of plan.entries()){
@@ -120,6 +128,28 @@ function build(){
   card.addEventListener('click',()=>{stored=b.s;if(started!==null)started=performance.now();paint();});$('beats').append(card);
  }
  active=null;reset();
+}
+function navState(){
+ const t=seconds(), cue=plan.findIndex(b=>t<b.e);
+ const page=pageStarts.findIndex(b=>b.group===(cue<0?plan.at(-1):plan[cue]).group);
+ return {cue,page};
+}
+function jumpTo(time){
+ stored=time;
+ if(started!==null)started=performance.now();
+ paint();
+ const slide=$('slide-preview'), dockTop=$('page-dock').getBoundingClientRect().top;
+ if(slide.getBoundingClientRect().top<0||$('cue').getBoundingClientRect().bottom>dockTop){
+  slide.scrollIntoView({block:'start',behavior:'instant'});
+ }
+}
+function turnPage(direction){
+ const {page}=navState(), target=pageStarts[page+direction];
+ if(target)jumpTo(target.s);
+}
+function nextCue(){
+ const {cue}=navState();
+ if(cue>=0)jumpTo(plan[cue+1]?.s??duration);
 }
 function paint(){
  const t=seconds(), done=t>=duration;
@@ -132,6 +162,11 @@ function paint(){
  $('remaining').textContent=fmt(done?0:Math.max(0,Math.ceil(b.e-t)));
  if(active===i)return;
  active=i;
+ const page=pageStarts.findIndex(start=>start.group===(b??plan.at(-1)).group);
+ $('prev-page').disabled=page===0;
+ $('next-page').disabled=page===pageStarts.length-1;
+ $('next-cue').disabled=done;
+ $('next-cue').textContent=i===plan.length-1?'交棒':'下一句';
  Array.from($('beats').children).forEach((card,n)=>{card.classList.toggle('active',n===i);if(n===i)card.setAttribute('aria-current','step');else card.removeAttribute('aria-current');});
  Array.from($('track').children).forEach((seg,n)=>seg.classList.toggle('current',n===i));
  $('cue').style.setProperty('--active',done?'var(--green)':palette[b.group]);
@@ -149,6 +184,9 @@ function toggle(){
 }
 function reset(){freeze();stored=0;paint();}
 $('opening').addEventListener('change',build);$('play').addEventListener('click',toggle);$('reset').addEventListener('click',reset);
+$('prev-page').addEventListener('click',()=>turnPage(-1));
+$('next-page').addEventListener('click',()=>turnPage(1));
+$('next-cue').addEventListener('click',nextCue);
 $('zoom').addEventListener('click',()=>{
  if(active===null||active<0||!plan[active].focus)return;
  focusZoom=!focusZoom;preview(plan[active],false);
