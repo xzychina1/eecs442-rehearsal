@@ -46,10 +46,10 @@ const openingBeats = [
  {s:7,e:15,group:'title',slide:'第 1 页 · 标题',name:'让画面一到就输出骨架',en:'We want to recover a 3D skeleton like this as the frames arrive. Here’s why that’s challenging.',note:'在 “like this” 时指右侧骨架，最后一句带到 Motivation。',focus:[960,118,185,516,'右侧白色 3D 骨架']}
 ];
 const beats = [
- {s:0,e:6,group:'mot',name:'承接开场：为什么实时估计骨架不容易？',en:'Getting that skeleton as the video arrives gives us three challenges.',note:'翻页后先看听众。That skeleton 指刚才那张图里的骨架；这一句带出下面三个难题。'},
- {s:6,e:11,group:'mot',name:'First · 后续画面能帮忙，但还没到',en:'First, future frames could clarify the pose, but they haven’t arrived yet.',note:'指左边的时间线：后面的画面本来能帮我们确认姿态，但现在用不了。'},
- {s:11,e:18,group:'mot',name:'Second · 挡住了，关节可能估错，人也可能跟丢',en:'Second, when walls or other players block our view, we can misplace joints or lose track of the person.',note:'指中间遮挡示意：部分身体被挡会影响关节估计，整个人被挡可能跟丢。'},
- {s:18,e:25,group:'mot',name:'Third · 结果晚到，动作已经变了',en:'Third, in fast motion, a late pose is already out of date. So we aim for about fifteen updates per second.',note:'指右边的 15：动作快时，正确但太晚的结果也没用。15 Hz 是目标。'},
+ {s:0,e:4,group:'mot',name:'承接开场：在游戏进行时估计骨架',en:'Getting that skeleton during a live game raises three challenges.',note:'翻页先看听众。That skeleton 接刚才的骨架；during a live game 点出三个挑战的共同场景。'},
+ {s:4,e:11,group:'mot',name:'First · 不像录好的视频，拿不到未来帧',en:'First, unlike with a recorded clip, we have to estimate the current pose without seeing what happens next.',note:'指左边的时间线：只能用到手的画面估计当前姿态，不是预测角色下一步动作。'},
+ {s:11,e:18,group:'mot',name:'Second · 游戏中的遮挡会让人跟丢',en:'Second, in a live game, walls or other players can hide joints or make us lose track of the player.',note:'指中间的墙和重叠角色：挡住部分身体会让关节看不清，也可能跟丢目标。'},
+ {s:18,e:25,group:'mot',name:'Third · 姿态更新要跟得上游戏动作',en:'Third, to keep up with live gameplay, we need frequent pose updates. We aim for about fifteen per second.',note:'指右边的 15：是骨架每秒更新次数的目标，不是游戏画面帧率。'},
  {s:25,e:28,group:'stream',name:'流程 ① 找人',en:'YOLO finds the person.',note:'在上排从 Frame 指向 YOLO。'},
  {s:28,e:31,group:'stream',name:'流程 ② 估计 2D 关节',en:'ViTPose estimates 2D keypoints.',note:'指 ViTPose 方框。'},
  {s:31,e:34,group:'stream',name:'流程 ③ 提取图像特征',en:'HMR2 extracts visual features from the person crop.',note:'指 HMR2 方框。'},
@@ -61,7 +61,7 @@ const beats = [
 // Coordinates in the rendered 1440 × 811 slides; cue times are relative to Motivation.
 const places={
  0:[64,50,390,77,'上方标题 Motivation，开场先看听众'],
- 6:[70,158,424,450,'左栏 Streaming：橙色 now 与右侧虚线未来帧'],
+ 4:[70,158,424,450,'左栏 Streaming：橙色 now 与右侧虚线未来帧'],
  11:[516,158,424,483,'中栏 Occlusion：墙和重叠的角色'],
  18:[962,158,425,450,'右栏 Speed：15 updates / 1 second'],
  25:[65,184,428,174,'上排左侧：Frame → YOLO'],
