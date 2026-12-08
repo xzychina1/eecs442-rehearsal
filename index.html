@@ -14,20 +14,20 @@
 <main>
 <header><p class="eyebrow">EECS 442 &nbsp;/&nbsp; SPEAKER REHEARSAL</p><h1>演讲节拍图</h1><p class="intro">边看 PPT 边练：亮框告诉你现在指哪里，英文提示在图下面。</p></header>
 <section class="panel" aria-label="排练计时">
-  <div class="tools"><div class="controls"><button id="play" type="button">开始</button><button id="reset" type="button">重来</button></div><label><input id="opening" type="checkbox">包含标题页（15 秒）</label></div>
-  <div class="clock"><div><div class="status" id="status">准备排练</div><div id="elapsed">0:00</div></div><div class="remaining"><span id="remaining-label">当前节拍剩余</span><strong id="remaining">0:06</strong></div></div>
+  <div class="tools"><div class="controls"><button id="play" type="button">开始</button><button id="reset" type="button">重来</button></div><label><input id="opening" type="checkbox" checked>包含标题页（15 秒）</label></div>
+  <div class="clock"><div><div class="status" id="status">准备排练</div><div id="elapsed">0:00</div></div><div class="remaining"><span id="remaining-label">当前节拍剩余</span><strong id="remaining">0:07</strong></div></div>
   <div class="ruler" aria-hidden="true"><div class="track" id="track"></div><div class="marker" id="marker"></div></div>
   <div class="stamps" id="stamps"></div>
   <div class="slide-preview">
-    <div class="preview-toolbar"><span id="preview-label">PPT 2 / Motivation</span><button id="zoom" type="button" aria-controls="slide-canvas" aria-pressed="false">放大高亮区</button></div>
+    <div class="preview-toolbar"><span id="preview-label">PPT 第 1 页 · 标题</span><button id="zoom" type="button" aria-controls="slide-canvas" aria-pressed="false">放大高亮区</button></div>
     <div class="slide-canvas" id="slide-canvas">
       <svg id="slide-svg" viewBox="0 0 1440 811" role="img" aria-labelledby="preview-label">
-        <image id="slide-mot" width="1440" height="811" href="rehearsal-slides/motivation.webp"></image>
+        <image id="slide-title" width="1440" height="811" href="rehearsal-slides/opening.webp"></image>
+        <image id="slide-mot" width="1440" height="811" href="rehearsal-slides/motivation.webp" hidden></image>
         <image id="slide-stream" width="1440" height="811" href="rehearsal-slides/streaming.webp" hidden></image>
         <path id="slide-dim" fill="#0b0908" fill-opacity=".34" fill-rule="evenodd" aria-hidden="true"></path>
         <rect id="slide-focus" rx="11" fill="none" stroke="#e9fb9d" stroke-width="3" vector-effect="non-scaling-stroke" aria-hidden="true"></rect>
       </svg>
-      <div class="title-preview" id="slide-title" hidden><small>EECS 442 Final Project</small><strong>Streaming 3D Human Pose<br>Estimation for Game Video</strong></div>
     </div>
     <p class="point-caption"><strong>现在指：</strong><span id="point-text" aria-live="polite"></span></p>
   </div>
@@ -41,7 +41,10 @@
 </main>
 <script>
 'use strict';
-const title = {s:0,e:15,group:'title',slide:'第 1 页 · 标题',name:'开场：游戏画面 → 3D 姿态',en:'Our project asks whether we can recover a player’s 3D pose from game video as the frames arrive, rather than waiting for the entire clip.',note:'开场后停一下，翻到 Motivation。'};
+const openingBeats = [
+ {s:0,e:7,group:'title',slide:'第 1 页 · 标题',name:'开场：我们研究什么',en:'Hi everyone. Our project is about estimating 3D human pose from game video.',note:'先看听众，说清楚项目主题，不用逐字读标题。',focus:[59,163,565,374,'左侧项目标题；先看听众，再轻轻示意标题']},
+ {s:7,e:15,group:'title',slide:'第 1 页 · 标题',name:'让画面一到就输出骨架',en:'We want to recover a 3D skeleton like this as the frames arrive. Here’s why that’s challenging.',note:'在 “like this” 时指右侧骨架，最后一句带到 Motivation。',focus:[960,118,185,516,'右侧白色 3D 骨架']}
+];
 const beats = [
  {s:0,e:6,group:'mot',name:'开题：边看视频边估姿态',en:'In a live game, we want the player’s 3D pose while the video is still coming in.',note:'一句话讲清：输入是游戏画面，输出是 3D 骨架。'},
  {s:6,e:11,group:'mot',name:'限制 1：没有未来帧',en:'First, future frames aren’t available in a live stream.',note:'指左边的时间线。'},
@@ -75,8 +78,7 @@ const fmt = seconds => `${Math.floor(seconds/60)}:${String(seconds%60).padStart(
 let plan=[], duration=65, stored=0, started=null, tick=null, active=null, previousStatus='', focusZoom=false;
 function preview(b,done){
  const group=done?'stream':b.group, focus=done?null:b.focus;
- $('preview-label').textContent={title:'第 1 页 · 标题提示',mot:'PPT 第 2 页 · Motivation',stream:'PPT 第 3 页 · Streaming Pipeline'}[group];
- $('slide-svg').toggleAttribute('hidden',group==='title');
+ $('preview-label').textContent={title:'PPT 第 1 页 · 标题',mot:'PPT 第 2 页 · Motivation',stream:'PPT 第 3 页 · Streaming Pipeline'}[group];
  $('slide-title').toggleAttribute('hidden',group!=='title');
  $('slide-mot').toggleAttribute('hidden',group!=='mot');
  $('slide-stream').toggleAttribute('hidden',group!=='stream');
@@ -107,7 +109,7 @@ function freeze(){started=null; if(tick!==null){cancelAnimationFrame(tick);tick=
 function stamp(t,label){const span=document.createElement('span');span.textContent=`${fmt(t)} ${label}`;return span;}
 function build(){
  const offset=$('opening').checked?15:0;
- plan=[...(offset?[title]:[]),...beats.map(b=>({...b,s:b.s+offset,e:b.e+offset,focus:places[b.s]}))]; duration=65+offset;
+ plan=[...(offset?openingBeats:[]),...beats.map(b=>({...b,s:b.s+offset,e:b.e+offset,focus:places[b.s]}))]; duration=65+offset;
  $('stamps').replaceChildren(...(offset?[stamp(0,'标题'),stamp(15,'Motivation')]:[stamp(0,'Motivation')]),stamp(25+offset,'Streaming'),stamp(duration,'交棒'));
  $('track').replaceChildren();$('beats').replaceChildren();
  for(const [i,b] of plan.entries()){
