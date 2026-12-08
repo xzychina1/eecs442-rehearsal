@@ -7,16 +7,30 @@
 <style>
 :root{color-scheme:dark;--bg:#151210;--panel:#211d19;--ink:#fff8f1;--muted:#ccbaac;--line:#4e4138;--orange:#ff9870;--blue:#a6c9ff;--green:#abdaa8;--active:var(--orange);font-family:system-ui,"Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1000px;margin:auto;padding:clamp(20px,5vw,56px) clamp(16px,4vw,36px)}h1,h2,p{margin:0}h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.045em;line-height:1.12}.eyebrow{font-size:.73rem;letter-spacing:.15em;color:var(--orange);font-weight:800;margin-bottom:8px}.intro{color:var(--muted);margin-top:10px;line-height:1.55}.panel{margin-top:24px;padding:clamp(15px,3vw,26px);border:1px solid var(--line);background:var(--panel);border-radius:18px}.tools,.controls,.clock,.stamps,.section-head,.cue-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tools,.clock,.stamps,.section-head,.cue-head{justify-content:space-between}.tools label{cursor:pointer;display:inline-flex;align-items:center;gap:8px}input{width:17px;height:17px;accent-color:var(--orange);margin:0}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--ink);background:#302821;font-weight:700}button:hover{background:#3b3028}button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}#play{background:var(--orange);color:#28130a;border-color:transparent;min-width:80px}#play:hover{background:#ffb190}.clock{align-items:end;margin:20px 0 12px}.clock .status{font-size:.87rem;color:var(--muted)}#elapsed{font-size:clamp(42px,8vw,67px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1}.remaining{text-align:right;color:var(--muted);font-size:.83rem}.remaining strong{display:block;margin-top:3px;color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.42rem}.ruler{position:relative}.track{display:flex;gap:3px;min-height:14px;border-radius:6px;overflow:hidden}.track span{min-width:0;opacity:.74}.track span.current{opacity:1}.marker{position:absolute;top:-5px;bottom:-5px;width:2px;background:#fff;transform:translateX(-50%);box-shadow:0 0 0 2px #151210;pointer-events:none}.stamps{gap:4px;margin-top:9px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}.cue{margin-top:17px;border-left:4px solid var(--active);padding:15px 17px;background:#2b231e;border-radius:0 10px 10px 0}.cue h2{font-size:clamp(1.23rem,3vw,1.62rem)}.cue-head{gap:5px 12px}.subtle{font-size:.82rem;color:var(--muted)}.english{font-size:clamp(1rem,2.3vw,1.18rem);line-height:1.55;margin-top:7px}.cue .speak-note{color:var(--muted);margin-top:6px;line-height:1.45;font-size:.87rem}.section-head{margin:22px 0 9px}.section-head h2{font-size:1.04rem}.beats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.beat{min-width:0;text-align:left;background:#221d19;border:1px solid var(--line);border-top:3px solid var(--accent);padding:9px 11px;font-weight:500}.beat strong,.beat span{display:block}.beat span{font-size:.76rem;color:var(--muted);margin-bottom:4px;font-variant-numeric:tabular-nums}.beat.active{background:#372921;border-color:var(--accent)}footer{margin-top:18px;color:var(--muted);font-size:.79rem;line-height:1.5}kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px}@media(max-width:610px){.beats{grid-template-columns:repeat(2,minmax(0,1fr))}.stamps{font-size:.71rem}}@media print{body,main,.panel,.cue,.beat{background:#fff;color:#111}.tools,footer{display:none}.subtle,.intro,.remaining,.remaining strong,.cue .speak-note,.beat span,.stamps,.clock .status{color:#333}.panel,.beat{break-inside:avoid}.track span,.beat{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.slide-preview{margin-top:15px}.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:37px;margin-bottom:5px;font-size:.83rem;font-weight:700}.preview-toolbar button{padding:5px 9px;font-size:.81rem;white-space:nowrap}.preview-toolbar button:disabled{opacity:.45;cursor:default}.slide-canvas{position:relative;aspect-ratio:1440/811;background:#14100e;border:1px solid var(--line);border-radius:10px;overflow:hidden}.slide-canvas svg{display:block;width:100%;height:100%}.title-preview{position:absolute;inset:0;display:grid;place-content:center;gap:7px;text-align:center;padding:20px}.title-preview strong{font-size:clamp(16px,4vw,36px);line-height:1.13}.title-preview small{color:var(--orange)}[hidden]{display:none!important}.point-caption{display:flex;gap:7px;align-items:baseline;margin-top:7px;font-size:.88rem;line-height:1.4}.point-caption strong{flex-shrink:0;color:#e9fb9d}.point-caption span{color:var(--ink)}.preview-toolbar button[aria-pressed=true]{color:#e9fb9d;border-color:#a8b861}.cue{margin-top:12px}@media(max-width:610px){main{padding:16px 10px 26px}.panel{margin-top:11px;padding:10px}.intro{font-size:.82rem;margin-top:5px}h1{font-size:30px}.clock{margin:12px 0 8px}#elapsed{font-size:41px}.slide-preview{margin-top:9px}.preview-toolbar{min-height:32px}.cue{padding:10px 12px}.cue h2{font-size:1.08rem}.cue .english{font-size:.96rem;line-height:1.41}.cue-head>.subtle{display:none}}
 </style>
 </head>
 <body>
 <main>
-<header><p class="eyebrow">EECS 442 &nbsp;/&nbsp; SPEAKER REHEARSAL</p><h1>演讲节拍图</h1><p class="intro">Motivation → Streaming Pipeline → 交给遮挡部分。按时间提示讲，不用逐字背。</p></header>
+<header><p class="eyebrow">EECS 442 &nbsp;/&nbsp; SPEAKER REHEARSAL</p><h1>演讲节拍图</h1><p class="intro">边看 PPT 边练：亮框告诉你现在指哪里，英文提示在图下面。</p></header>
 <section class="panel" aria-label="排练计时">
   <div class="tools"><div class="controls"><button id="play" type="button">开始</button><button id="reset" type="button">重来</button></div><label><input id="opening" type="checkbox">包含标题页（15 秒）</label></div>
   <div class="clock"><div><div class="status" id="status">准备排练</div><div id="elapsed">0:00</div></div><div class="remaining"><span id="remaining-label">当前节拍剩余</span><strong id="remaining">0:06</strong></div></div>
   <div class="ruler" aria-hidden="true"><div class="track" id="track"></div><div class="marker" id="marker"></div></div>
   <div class="stamps" id="stamps"></div>
+  <div class="slide-preview">
+    <div class="preview-toolbar"><span id="preview-label">PPT 2 / Motivation</span><button id="zoom" type="button" aria-controls="slide-canvas" aria-pressed="false">放大高亮区</button></div>
+    <div class="slide-canvas" id="slide-canvas">
+      <svg id="slide-svg" viewBox="0 0 1440 811" role="img" aria-labelledby="preview-label">
+        <image id="slide-mot" width="1440" height="811" href="rehearsal-slides/motivation.webp"></image>
+        <image id="slide-stream" width="1440" height="811" href="rehearsal-slides/streaming.webp" hidden></image>
+        <path id="slide-dim" fill="#0b0908" fill-opacity=".34" fill-rule="evenodd" aria-hidden="true"></path>
+        <rect id="slide-focus" rx="11" fill="none" stroke="#e9fb9d" stroke-width="3" vector-effect="non-scaling-stroke" aria-hidden="true"></rect>
+      </svg>
+      <div class="title-preview" id="slide-title" hidden><small>EECS 442 Final Project</small><strong>Streaming 3D Human Pose<br>Estimation for Game Video</strong></div>
+    </div>
+    <p class="point-caption"><strong>现在指：</strong><span id="point-text" aria-live="polite"></span></p>
+  </div>
   <div class="cue" id="cue">
     <div class="cue-head"><h2 id="cue-title" aria-live="polite"></h2><span class="subtle" id="cue-slide"></span></div>
     <p lang="en" class="english" id="cue-en"></p><p class="speak-note" id="cue-note"></p>
@@ -33,22 +47,67 @@ const beats = [
  {s:6,e:11,group:'mot',name:'限制 1：没有未来帧',en:'First, future frames aren’t available in a live stream.',note:'指左边的时间线。'},
  {s:11,e:18,group:'mot',name:'限制 2：人和关节会被挡',en:'Second, walls or other players can hide a person or individual joints.',note:'指中间的遮挡示意。'},
  {s:18,e:25,group:'mot',name:'限制 3：速度目标 15 Hz',en:'Third, delayed poses are less useful in fast motion. We target about fifteen updates per second.',note:'指右边。说 target，不说 achieved。讲完翻页。'},
- {s:25,e:38,group:'stream',name:'流程：找人 → 2D 与图像特征 → 3D',en:'YOLO finds the person. ViTPose estimates 2D keypoints, and HMR2 extracts visual features. GVHMR uses both to predict 3D pose.',note:'沿着上面的流程图讲；每个模型只讲作用。'},
+ {s:25,e:28,group:'stream',name:'流程 ① 找人',en:'YOLO finds the person.',note:'在上排从 Frame 指向 YOLO。'},
+ {s:28,e:31,group:'stream',name:'流程 ② 估计 2D 关节',en:'ViTPose estimates 2D keypoints.',note:'指 ViTPose 方框。'},
+ {s:31,e:34,group:'stream',name:'流程 ③ 提取图像特征',en:'HMR2 extracts visual features from the person crop.',note:'指 HMR2 方框。'},
+ {s:34,e:38,group:'stream',name:'流程 ④ 输出 3D 姿态',en:'GVHMR uses both signals to predict 3D pose.',note:'从 GVHMR 指向最右边的 Pose。'},
  {s:38,e:47,group:'stream',name:'32 帧窗口，到 now 为止',en:'It uses a rolling thirty-two-frame window ending at the current frame. It never looks ahead.',note:'指橙色 now。只能用当前和历史帧。'},
  {s:47,e:58,group:'stream',name:'87 个片段：误差仅增加 2.7–2.9 mm',en:'Across eighty-seven clips, compared with offline processing, the streaming version increased aligned joint error by about two point seven to two point nine millimeters.',note:'指底部数字。是对齐后误差的增量，不是总误差。'},
  {s:58,e:65,group:'stream',name:'交棒：如果人被挡住呢？',en:'But what happens when the person disappears behind something? That’s the next part.',note:'说完看向下一位，由对方接遮挡部分。'}
 ];
+// Coordinates in the rendered 1440 × 811 slides; cue times are relative to Motivation.
+const places={
+ 0:[64,50,390,77,'上方标题 Motivation，开场先看听众'],
+ 6:[70,158,424,450,'左栏 Streaming：橙色 now 与右侧虚线未来帧'],
+ 11:[516,158,424,483,'中栏 Occlusion：墙和重叠的角色'],
+ 18:[962,158,425,450,'右栏 Speed：15 updates / 1 second'],
+ 25:[65,184,428,174,'上排左侧：Frame → YOLO'],
+ 28:[505,184,211,174,'上排：ViTPose / 2D keypoints'],
+ 31:[726,184,211,174,'上排：HMR2 / image features'],
+ 34:[945,184,436,174,'上排右侧：GVHMR → Pose'],
+ 38:[1176,378,203,231,'时间轴右端：橙色 now，旁边的虚线是不可用的未来帧'],
+ 47:[66,695,1011,90,'底部结果：+2.7–2.9 mm vs. offline，87 clips']
+};
 const palette={title:'var(--green)',mot:'var(--orange)',stream:'var(--blue)'};
 const labels={mot:'第 2 页 · Motivation',stream:'第 3 页 · Streaming Pipeline'};
 const $ = id => document.getElementById(id);
 const fmt = seconds => `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
-let plan=[], duration=65, stored=0, started=null, tick=null, active=null, previousStatus='';
+let plan=[], duration=65, stored=0, started=null, tick=null, active=null, previousStatus='', focusZoom=false;
+function preview(b,done){
+ const group=done?'stream':b.group, focus=done?null:b.focus;
+ $('preview-label').textContent={title:'第 1 页 · 标题提示',mot:'PPT 第 2 页 · Motivation',stream:'PPT 第 3 页 · Streaming Pipeline'}[group];
+ $('slide-svg').toggleAttribute('hidden',group==='title');
+ $('slide-title').toggleAttribute('hidden',group!=='title');
+ $('slide-mot').toggleAttribute('hidden',group!=='mot');
+ $('slide-stream').toggleAttribute('hidden',group!=='stream');
+ $('slide-focus').toggleAttribute('hidden',!focus);
+ $('slide-dim').toggleAttribute('hidden',!focus);
+ $('point-text').textContent=focus?focus[4]:group==='title'?'标题，开场时看向听众':'不用指图，看向下一位讲者';
+ $('zoom').disabled=!focus;
+ $('zoom').setAttribute('aria-pressed',String(Boolean(focus&&focusZoom)));
+ $('zoom').textContent=focus&&focusZoom?'看整页':'放大高亮区';
+ const W=1440,H=811, aspect=W/H;
+ let view=[0,0,W,H];
+ if(focus){
+  const [x,y,w,h]=focus;
+  for(const [key,val] of Object.entries({x,y,width:w,height:h}))$('slide-focus').setAttribute(key,val);
+  $('slide-dim').setAttribute('d',`M0 0H${W}V${H}H0Z M${x} ${y}h${w}v${h}h${-w}Z`);
+  if(focusZoom){
+   const width=Math.min(W,Math.ceil(Math.max(w+55,(h+35)*aspect,300)));
+   const height=width/aspect;
+   const left=Math.max(0,Math.min(W-width,x+w/2-width/2));
+   const top=Math.max(0,Math.min(H-height,y+h/2-height/2));
+   view=[left,top,width,height];
+  }
+ }
+ $('slide-svg').setAttribute('viewBox',view.join(' '));
+}
 function seconds(){return Math.min(duration,stored+(started===null?0:(performance.now()-started)/1000));}
 function freeze(){started=null; if(tick!==null){cancelAnimationFrame(tick);tick=null;}}
 function stamp(t,label){const span=document.createElement('span');span.textContent=`${fmt(t)} ${label}`;return span;}
 function build(){
  const offset=$('opening').checked?15:0;
- plan=[...(offset?[title]:[]),...beats.map(b=>({...b,s:b.s+offset,e:b.e+offset}))]; duration=65+offset;
+ plan=[...(offset?[title]:[]),...beats.map(b=>({...b,s:b.s+offset,e:b.e+offset,focus:places[b.s]}))]; duration=65+offset;
  $('stamps').replaceChildren(...(offset?[stamp(0,'标题'),stamp(15,'Motivation')]:[stamp(0,'Motivation')]),stamp(25+offset,'Streaming'),stamp(duration,'交棒'));
  $('track').replaceChildren();$('beats').replaceChildren();
  for(const [i,b] of plan.entries()){
@@ -78,6 +137,7 @@ function paint(){
  $('cue-slide').textContent=done?'':b.slide||labels[b.group];
  $('cue-en').textContent=done?'That’s the next part.':b.en;
  $('cue-note').textContent=done?'下一位讲遮挡；想重练某段，点下面的节拍。':b.note;
+ preview(b,done);
 }
 function frame(){tick=null;paint();if(started!==null)tick=requestAnimationFrame(frame);}
 function toggle(){
@@ -87,6 +147,10 @@ function toggle(){
 }
 function reset(){freeze();stored=0;paint();}
 $('opening').addEventListener('change',build);$('play').addEventListener('click',toggle);$('reset').addEventListener('click',reset);
+$('zoom').addEventListener('click',()=>{
+ if(active===null||active<0||!plan[active].focus)return;
+ focusZoom=!focusZoom;preview(plan[active],false);
+});
 window.addEventListener('keydown',e=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('button, input, select, textarea, [contenteditable]'))return;
  if(e.code==='Space'){e.preventDefault();toggle();}else if(e.code==='KeyR'){e.preventDefault();reset();}
