@@ -46,16 +46,16 @@ const openingBeats = [
  {s:7,e:15,group:'title',slide:'第 1 页 · 标题',name:'让画面一到就输出骨架',en:'We want to recover a 3D skeleton like this as the frames arrive. Here’s why that’s challenging.',note:'在 “like this” 时指右侧骨架，最后一句带到 Motivation。',focus:[960,118,185,516,'右侧白色 3D 骨架']}
 ];
 const beats = [
- {s:0,e:6,group:'mot',name:'开题：边看视频边估姿态',en:'In a live game, we want the player’s 3D pose while the video is still coming in.',note:'一句话讲清：输入是游戏画面，输出是 3D 骨架。'},
- {s:6,e:11,group:'mot',name:'限制 1：没有未来帧',en:'First, future frames aren’t available in a live stream.',note:'指左边的时间线。'},
- {s:11,e:18,group:'mot',name:'限制 2：人和关节会被挡',en:'Second, walls or other players can hide a person or individual joints.',note:'指中间的遮挡示意。'},
- {s:18,e:25,group:'mot',name:'限制 3：速度目标 15 Hz',en:'Third, delayed poses are less useful in fast motion. We target about fifteen updates per second.',note:'指右边。说 target，不说 achieved。讲完翻页。'},
+ {s:0,e:6,group:'mot',name:'承接开场：为什么实时估计骨架不容易？',en:'Getting that skeleton as the video arrives gives us three challenges.',note:'翻页后先看听众。That skeleton 指刚才那张图里的骨架；这一句带出下面三个难题。'},
+ {s:6,e:11,group:'mot',name:'First · 后续画面能帮忙，但还没到',en:'First, future frames could clarify the pose, but they haven’t arrived yet.',note:'指左边的时间线：后面的画面本来能帮我们确认姿态，但现在用不了。'},
+ {s:11,e:18,group:'mot',name:'Second · 挡住了，关节可能估错，人也可能跟丢',en:'Second, when walls or other players block our view, we can misplace joints or lose track of the person.',note:'指中间遮挡示意：部分身体被挡会影响关节估计，整个人被挡可能跟丢。'},
+ {s:18,e:25,group:'mot',name:'Third · 结果晚到，动作已经变了',en:'Third, in fast motion, a late pose is already out of date. So we aim for about fifteen updates per second.',note:'指右边的 15：动作快时，正确但太晚的结果也没用。15 Hz 是目标。'},
  {s:25,e:28,group:'stream',name:'流程 ① 找人',en:'YOLO finds the person.',note:'在上排从 Frame 指向 YOLO。'},
  {s:28,e:31,group:'stream',name:'流程 ② 估计 2D 关节',en:'ViTPose estimates 2D keypoints.',note:'指 ViTPose 方框。'},
  {s:31,e:34,group:'stream',name:'流程 ③ 提取图像特征',en:'HMR2 extracts visual features from the person crop.',note:'指 HMR2 方框。'},
- {s:34,e:38,group:'stream',name:'流程 ④ 输出 3D 姿态',en:'GVHMR uses both signals to predict 3D pose.',note:'从 GVHMR 指向最右边的 Pose。'},
- {s:38,e:47,group:'stream',name:'32 帧窗口，到 now 为止',en:'It uses a rolling thirty-two-frame window ending at the current frame. It never looks ahead.',note:'指橙色 now。只能用当前和历史帧。'},
- {s:47,e:58,group:'stream',name:'87 个片段：误差仅增加 2.7–2.9 mm',en:'Across eighty-seven clips, compared with offline processing, the streaming version increased aligned joint error by about two point seven to two point nine millimeters.',note:'指底部数字。是对齐后误差的增量，不是总误差。'},
+ {s:34,e:38,group:'stream',name:'流程 ④ 估计 3D 姿态',en:'GVHMR uses both signals to estimate 3D pose.',note:'从 GVHMR 指向最右边的 Pose。'},
+ {s:38,e:47,group:'stream',name:'做到：不等未来帧就能估计当前姿态',en:'We can estimate the current 3D pose without waiting for future frames.',note:'指橙色 now。32 帧留在图上，不用讲窗口细节。'},
+ {s:47,e:58,group:'stream',name:'代价：对齐后的姿态误差多约 3 mm',en:'The trade-off is a small loss in accuracy: across 87 clips, the aligned pose error was about three millimeters higher than when we used the whole clip.',note:'指底部数字。图上精确值是 +2.7–2.9 mm；口头讲 about three millimeters。'},
  {s:58,e:65,group:'stream',name:'交棒：如果人被挡住呢？',en:'But what happens when the person disappears behind something? That’s the next part.',note:'说完看向下一位，由对方接遮挡部分。'}
 ];
 // Coordinates in the rendered 1440 × 811 slides; cue times are relative to Motivation.
